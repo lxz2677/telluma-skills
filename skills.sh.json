@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Telluma",
+      "description": "Design 2D spatial boards, vary per-step shot compositions, visually inspect rendered PNG previews, and export standalone offline HTML decks via the built-in Telluma MCP server.",
+      "skills": [
+        "telluma"
+      ]
+    }
+  ]
+}

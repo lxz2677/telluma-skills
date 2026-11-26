@@ -1,11 +1,6 @@
 ---
 name: telluma
-description: >-
-  Use this skill when the user asks to create, design, edit, relayout, preview,
-  or export a Telluma infinite-canvas presentation (`.telluma` board, PNG preview,
-  or offline playable HTML deck) via the Telluma MCP server—such as turning an
-  outline, article, codebase, architecture, or teaching topic into an animated
-  step-by-step visual story.
+description: "Use this skill when the user asks to create, design, edit, relayout, preview, or export a Telluma infinite-canvas presentation (.telluma board, PNG preview, or offline playable HTML deck) via the Telluma MCP server—such as turning an outline, article, codebase, architecture, or teaching topic into an animated step-by-step visual story."
 ---
 
 # Telluma Board Authoring Guide (MCP + Skill)
