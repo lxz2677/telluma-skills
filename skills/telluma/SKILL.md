@@ -16,7 +16,7 @@ Use the **Telluma MCP tools** to produce clean, structured `.telluma` boards. Ne
 ## Standard Workflow
 
 ### 1. Discover Live Capabilities (`list_templates`)
-Call `list_templates` before creating your first board in a session to read the live templates (`beige`, `slate`, `editorial`), card/frame styles, node kinds, code languages, Markdown syntax, `layout_modes`, `step_arranges`, and `step_directions`.
+Call `list_templates` before creating your first board in a session to read the live templates (`beige`, `slate`, `editorial`), their exact Light/Dark design tokens (`themes.light` / `themes.dark`: `canvas_bg`, `dot_color`, `highlight`, `edge`, `card_styles`, `code_theme`), card/frame styles, node kinds (including `video`, `video_frames`, `video_playbacks`), code languages, Markdown syntax, `layout_modes`, `step_arranges`, and `step_directions`.
 
 ### 2. Route to a Style Preset (Default: Generate Directly)
 Choose the best-fitting style preset and **read its reference file** under `references/styles/` before authoring:
@@ -29,6 +29,7 @@ Choose the best-fitting style preset and **read its reference file** under `refe
 | User-requested custom style (check `references/styles/` for extra `.md` files) | `references/styles/<custom>.md` | As specified |
 
 - **Default to direct generation**: When the user does not specify a style or template, pick the best match automatically and create the board right away—do not stall with pre-generation questionnaires. In your final reply, briefly note which style and template were used so the user knows they can switch anytime (`edit_board.template` or Telluma's top-right palette button).
+- **Dynamic motion-graphic diagrams (on demand)**: When the user wants animated concept/algorithm diagrams (e.g., Remotion or Manim clips blended into the canvas), read `references/motion-remotion.md` before rendering or embedding `kind: "video"` cards.
 
 ### 3. Choreograph 2D Spatial Layout & Shot Variety (`create_board`)
 Telluma is a **2D infinite canvas**, not a rigid 1D slide strip. Pick `layout` so both **every 16:9 playback step** and the **closing full-canvas overview** feel spatial, organic, and balanced:
@@ -79,11 +80,12 @@ Authoring basics:
 ## Card Toolkit Reference
 - **`text`**:
   - `size`: `"s"` / `"m"` / `"l"`; `align`: `"left"` / `"center"`; `rotation`: optional gentle tilt (e.g. `-2.5` / `2.5`).
-  - `surface`: `"solid"` *(filled card)*, `"outline"` *(wireframe)*, `"plain"` *(frameless bare text, no play-mode box ring)*, `"callout"` *(tinted strip with left accent bar)*.
+  - `surface`: `"solid"` *(filled card)*, `"outline"` *(wireframe)*, `"plain"` *(frameless bare text, no play-mode box ring)*, `"callout"` *(opaque matte tinted highlight card, no play-mode box ring)*.
   - Markdown: `> eyebrow`, `#`/`##`/`###` headings, `---` divider, pipe tables (`| A | B |` + `| --- | ---: |`), 2-level lists (`- ` / `1. ` / `- [ ]`), `**bold**`, `*italic*`, `~~strike~~`, `==highlight==`, `` `code` ``, `[label](https://...)` links, and bare `https://...` URLs (rendered as compact clickable pills).
 - **`sticky`**: Tilted note (`-1.8°`) for questions, quotes, or side callouts.
 - **`code`**: Syntax-highlighted block (`python`, `typescript`, `javascript`, `rust`, `shell`, `json`) with `title`, `file`, and `line_numbers`.
 - **`image`**: Local `image_path` auto-embedded into `.telluma`, optional caption Markdown, and `frame`: `"none"` / `"window"` / `"polaroid"`.
+- **`video`**: Local `video_path` (`.mp4` / `.mov` / `.m4v`) auto-probed for dimensions, duration, and 95% end-frame poster PNG and embedded into `.telluma`; supports `frame`: `"seamless"` *(default borderless canvas fusion)* / `"card"` / `"window"`, `playback`: `"hold"` *(default play-once & hold)* / `"loop"`, `muted` *(default `true`)*, and optional caption `markdown` (rendered on `"card"`/`"window"`). See `references/motion-remotion.md` when generating Remotion/Manim clips.
 - **Atomic mini-cards**:
   - `stat`: `label` + hero `value` (e.g. `"120 FPS"`, `"99.8%"`) + optional `note`.
   - `bar`: `title` + `items: [{ label, value, display? }]` (2–6 auto-normalized horizontal bars).

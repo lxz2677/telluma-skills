@@ -22,7 +22,7 @@ npx skills add lxz2677/telluma-skills
 
 | Skill | Description |
 | --- | --- |
-| `skills/telluma/` | Core authoring workflow (`SKILL.md`) + 3 modular on-demand style presets under `references/styles/` (`storytelling.md`, `tech-arch.md`, `editorial-manifesto.md`) |
+| `skills/telluma/` | Core authoring workflow (`SKILL.md`), 3 on-demand style presets under `references/styles/` (`storytelling.md`, `tech-arch.md`, `editorial-manifesto.md`), and on-demand Remotion/Manim motion-card guide (`references/motion-remotion.md`) |
 
 ## Prerequisites
 
