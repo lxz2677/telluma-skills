@@ -30,6 +30,7 @@ Choose the best-fitting style preset and **read its reference file** under `refe
 
 - **Default to direct generation**: When the user does not specify a style or template, pick the best match automatically and create the board right away—do not stall with pre-generation questionnaires. In your final reply, briefly note which style and template were used so the user knows they can switch anytime (`edit_board.template` or Telluma's top-right palette button).
 - **Dynamic motion-graphic diagrams (on demand)**: When the user wants animated concept/algorithm diagrams (e.g., Remotion or Manim clips blended into the canvas), read `references/motion-remotion.md` before rendering or embedding `kind: "video"` cards.
+- **9:16 Portrait / Vertical short videos (on demand)**: Default boards are 16:9 landscape. Only when the user asks for a **9:16 portrait / vertical** board (Douyin, Xiaohongshu, WeChat Channels, YouTube Shorts, Reels) or asks to adapt a landscape board to portrait, read `references/portrait-9-16.md` and self-check steps with `render_preview(mode: "step", aspect: "9:16")`.
 
 ### 3. Choreograph 2D Spatial Layout & Shot Variety (`create_board`)
 Telluma is a **2D infinite canvas**, not a rigid 1D slide strip. Pick `layout` so both **every 16:9 playback step** and the **closing full-canvas overview** feel spatial, organic, and balanced:
